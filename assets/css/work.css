@@ -1,0 +1,87 @@
+/*! FMS Projects | (c) 2026 FMS Projects */
+/* One page per work, and the page that is not there. */
+.fms-web-work { outline: none; padding-top: 76px; }
+
+/* ---------- the shadow of a screen: work.js cuts it, this is how it stands without motion or script ---------- */
+.fms-web-work-phones ul, .fms-web-work-screens { isolation: isolate; } /* every shadow lies under every screen */
+[data-shade] { position: relative; }
+.fms-web-shade { position: absolute; z-index: -1; inset: 0 -290px -290px; background: var(--shade); clip-path: polygon(0 0, 0 0, 0 0); pointer-events: none; }
+.fms-web-cast { border-radius: 34px; }
+.fms-web-work-screens ul, .fms-web-work-parts, .fms-web-work-facts, .fms-web-next { position: relative; } /* above the shadows */
+.fms-web-work-head { display: grid; gap: 22px; padding: 28px var(--gutter) 44px; }
+.fms-web-work-head .fms-web-display { font-size: clamp(3rem, 14vw, 5.4rem); }
+.fms-web-work-say > * + * { margin-top: 22px; }
+
+/* ---------- phones stand next to each other ---------- */
+.fms-web-phone { width: 100%; margin: 0; padding: 8px; border-radius: 34px; background: #04080f; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 34%, var(--field)); }
+.fms-web-phone img { width: 100%; border-radius: 27px; }
+.fms-web-work-phones ul { display: flex; gap: 18px; padding: 6px var(--gutter) 150px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--gutter); scrollbar-width: none; }
+.fms-web-work-phones ul::-webkit-scrollbar { display: none; }
+.fms-web-work-phones ul:focus-visible { outline-offset: -4px; }
+.fms-web-work-phones li { flex: 0 0 min(68vw, 280px); scroll-snap-align: start; }
+
+/* ---------- screens: one large, the others in two columns ---------- */
+.fms-web-work-screens { overflow-x: clip; }
+.fms-web-work-screens figure img { width: 100%; }
+.fms-web-screen { margin-left: var(--gutter); border-radius: 14px; }
+.fms-web-screen a { display: block; border-radius: 14px 0 0 14px; box-shadow: 0 0 0 2px var(--line); }
+.fms-web-screen img { border-radius: inherit; }
+.fms-web-work-screens ul { display: grid; gap: 34px var(--gutter); padding: 40px var(--gutter) 20px; }
+.fms-web-work-screens li img { border-radius: 14px; box-shadow: 0 0 0 2px var(--line); }
+.fms-web-work-screens figcaption { margin-top: 10px; color: var(--soft); font-size: .9375rem; }
+
+/* ---------- what is in it ---------- */
+.fms-web-work-parts { padding: 56px var(--gutter); }
+.fms-web-work-parts dl { margin-top: 26px; }
+.fms-web-work-parts dl div { padding: 20px 0; border-top: 1px solid var(--line); }
+.fms-web-work-parts dt { font-weight: 800; font-size: clamp(1.375rem, 1.1rem + 1.3vw, 2.25rem); letter-spacing: -.04em; line-height: 1.12; }
+.fms-web-work-parts dd { margin-top: 8px; color: var(--soft); max-width: 36em; }
+.fms-web-work-facts { padding: 0 var(--gutter) 72px; }
+.fms-web-work-facts dl { display: grid; gap: 22px var(--gutter); padding-top: 26px; border-top: 3px solid var(--ink); }
+.fms-web-work-facts dt { color: var(--soft); font-size: .9375rem; }
+.fms-web-work-facts dd { font-weight: 700; overflow-wrap: anywhere; }
+.fms-web-work-facts dd a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; }
+
+/* ---------- the next hour ---------- */
+.fms-web-next { --cut: 26vw; display: block; padding: calc(var(--cut) + 40px) var(--gutter) 72px; background: var(--field); color: var(--ink); text-decoration: none; clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); margin: -40px 0 -1px; transition: clip-path .7s var(--ease); }
+.fms-web-next-in { display: block; transition: translate .7s var(--ease); }
+.fms-web-next .fms-web-display { font-size: clamp(3rem, 13vw, 5rem); display: flex; }
+.fms-web-next span + .fms-web-display { display: block; }
+@media (hover: hover) { .fms-web-next:hover { clip-path: polygon(0 calc(var(--cut) * .55), 100% 0, 100% 100%, 0 100%); } .fms-web-next:hover .fms-web-next-in { translate: 18px 0; } }
+.fms-web-next:focus-visible { outline-offset: -10px; clip-path: polygon(0 calc(var(--cut) * .55), 100% 0, 100% 100%, 0 100%); }
+
+/* ---------- 404 ---------- */
+.fms-web-lost { display: grid; align-content: center; gap: 34px; min-height: 88svh; padding: 110px var(--gutter) 40px; outline: none; }
+.fms-web-lost > svg { width: min(38vw, 170px); fill: none; stroke: var(--action); stroke-width: 5; }
+.fms-web-lost > div > * + * { margin-top: 20px; }
+.fms-web-lost ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.fms-web-lost ul a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+@media (min-width: 760px) {
+  .fms-web-work-screens ul { grid-template-columns: 1fr 1fr; }
+  .fms-web-work-screens li:nth-child(even) { margin-top: 64px; }
+  .fms-web-work-screens li:nth-child(odd):not(:first-child) { margin-top: -64px; }
+  .fms-web-work-facts dl { grid-template-columns: repeat(4, auto); }
+}
+@media (min-width: 960px) {
+  body > .fms-web-day { display: block; margin-top: 76px; padding: 0 var(--gutter); }
+  .fms-web-day + .fms-web-work { padding-top: 0; }
+  .fms-web-work-head { grid-template-columns: 7fr 5fr; align-items: end; gap: 48px; min-height: 40svh; padding-block: 5svh; }
+  .fms-web-work-head .fms-web-display { font-size: clamp(4rem, 8.4vw, 10rem); }
+  .fms-web-work-phones { overflow: clip; }
+  .fms-web-work-phones ul { justify-content: center; gap: 2.6vw; overflow: visible; padding-bottom: 190px; }
+  .fms-web-work-phones [data-many="2"] { justify-content: start; padding-left: calc(var(--gutter) + (100% - 2 * var(--gutter)) / 3); }
+  .fms-web-work-phones li { flex: 0 1 300px; }
+  .fms-web-work-phones li:nth-child(even) { margin-top: 46px; } /* no translate: it would lift the shadow over the neighbour */
+  .fms-web-work-parts { display: grid; grid-template-columns: 4fr 8fr; padding-block: 50px 90px; }
+  .fms-web-work-screens + .fms-web-work-parts { padding-top: 90px; }
+  .fms-web-work-parts > h2 { position: sticky; top: 40px; align-self: start; margin-top: -.12em; }
+  .fms-web-work-parts dl { margin: 0; }
+  .fms-web-work-parts dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 26px 0; }
+  .fms-web-work-parts dl div:first-child { border-top: 0; padding-top: 6px; }
+  .fms-web-work-parts dd { margin-top: .35em; }
+  .fms-web-next { --cut: 18vw; }
+  .fms-web-next .fms-web-display { font-size: clamp(4rem, 8.4vw, 10rem); }
+  .fms-web-lost { grid-template-columns: 1fr 1.4fr; align-items: center; gap: 6vw; }
+  .fms-web-lost > svg { width: 24vw; justify-self: center; }
+}
